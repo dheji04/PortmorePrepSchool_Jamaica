@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- Group members: d'Hejhan Moses-Latty - 2406829 - Lab Time 6-8 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Portmore Preparatory School</title>
+  <link rel="icon" type="image/png" href="../images/crest.png">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="../images/crest.png" alt="Portmore Preparatory School crest" class="crest">
+      <h1>Portmore Preparatory School</h1>
+    </div>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Portal Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Contact Us</h2>
+
+    <section class="card-grid">
+      <article class="card">
+        <h3>School Address</h3>
+        <address>Portmore Preparatory School<br>23 Education Drive<br>Portmore, St. Catherine, Jamaica</address>
+      </article>
+      <article class="card">
+        <h3>Phone and Email</h3>
+        <p>Main Office: (876) 555-2100<br>Admissions Office: (876) 555-2101</p>
+        <p><a href="mailto:info@portmoreprep.edu.jm">info@portmoreprep.edu.jm</a></p>
+      </article>
+      <article class="card">
+        <h3>Office Hours</h3>
+        <p>Monday - Friday<br>8:00 AM - 4:00 PM</p>
+      </article>
+    </section>
+
+    <section>
+      <h3>Send us a message</h3>
+      <!-- HTML5 validation: required, type=email, pattern, minlength -->
+      <form id="contactForm" action="#" method="post">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" required minlength="2" pattern="[A-Za-z .'\-]+" title="Letters, spaces, apostrophes and hyphens only">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Phone (optional)</label>
+        <input type="tel" id="phone" name="phone" pattern="\(?876\)?[ \-]?\d{3}[ \-]?\d{4}" title="Format: (876) 555-1234">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+
+        <button type="submit">Send</button>
+        <p id="contactMsg" class="error" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Portmore Preparatory School, 23 Education Drive, Portmore, St. Catherine, Jamaica</p>
+  </footer>
+
+  <script>
+    /* Contact form: runs only after the browser's built-in validation passes. */
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault(); // no backend, so we just confirm on the page
+      const msg = document.getElementById("contactMsg");
+      msg.style.color = "var(--ok)";
+      msg.textContent = "Thank you! Your message has been received.";
+      this.reset();
+    });
+  </script>
+</body>
+</html>

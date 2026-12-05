@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- Group members: d'Hejhan Moses-Latty - 2406829 - Lab Time 6-8 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Login | Portmore Preparatory School</title>
+  <link rel="icon" type="image/png" href="../images/crest.png">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="../images/crest.png" alt="Portmore Preparatory School crest" class="crest">
+      <h1>Portmore Preparatory School</h1>
+    </div>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Portal Login</h2>
+    <form id="loginForm" novalidate>
+      <label for="username">Username</label>
+      <input type="text" id="username" required autocomplete="username">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required autocomplete="current-password">
+
+      <button type="submit">Log in</button>
+      <p id="loginError" class="error" role="alert"></p>
+    </form>
+  </main>
+
+  <footer><p>&copy; 2026 Portmore Preparatory School, 23 Education Drive, Portmore</p></footer>
+
+  <!-- Order matters: storage first, then auth -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>
