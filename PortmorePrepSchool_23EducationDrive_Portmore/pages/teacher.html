@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Group members: d'Hejhan Moses-Latty - 2406829 - Lab Time 6-8 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Portal | Portmore Preparatory School</title>
+  <link rel="icon" type="image/png" href="../images/crest.png">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="../images/crest.png" alt="Portmore Preparatory School crest" class="crest">
+      <h1>Teacher Portal</h1>
+    </div>
+    <nav aria-label="Teacher navigation">
+      <ul>
+        <li><a href="#entry">Enter grades</a></li>
+        <li><a href="#report">Report card</a></li>
+        <li><a href="../index.html">Public site</a></li>
+        <li><button type="button" id="logoutBtn">Log out</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <p id="welcome"></p>
+
+    <section id="entry">
+      <h2>Batch Grade Entry</h2>
+      <label for="subjectSelect">Subject</label>
+      <select id="subjectSelect"></select>
+
+      <form id="gradeForm" style="max-width:none">
+        <table>
+          <thead><tr><th>Student</th><th>Form</th><th>Score (0-100)</th></tr></thead>
+          <tbody id="gradeEntryRows"></tbody>
+        </table>
+        <button type="submit">Save all grades</button>
+        <p id="gradeMsg" class="error" role="status"></p>
+      </form>
+    </section>
+
+    <section id="report">
+      <h2>Report Card</h2>
+      <label for="studentSelect">Student</label>
+      <select id="studentSelect"></select>
+      <button type="button" id="printBtn">Print report card</button>
+      <div id="reportCard" class="card" style="margin-top:1rem"></div>
+    </section>
+  </main>
+
+  <footer><p>&copy; 2026 Portmore Preparatory School, 23 Education Drive, Portmore, St. Catherine, Jamaica</p></footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/teacher.js"></script>
+</body>
+</html>

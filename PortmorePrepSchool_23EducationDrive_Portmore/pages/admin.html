@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Group members: d'Hejhan Moses-Latty - 2406829 - Lab Time 6-8 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Portmore Preparatory School</title>
+  <link rel="icon" type="image/png" href="../images/crest.png">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="../images/crest.png" alt="Portmore Preparatory School crest" class="crest">
+      <h1>Admin Dashboard</h1>
+    </div>
+    <nav aria-label="Admin navigation">
+      <ul>
+        <li><a href="#students">Students</a></li>
+        <li><a href="#grades">Grades</a></li>
+        <li><a href="#tuition">Tuition</a></li>
+        <li><a href="../index.html">Public site</a></li>
+        <li><button type="button" id="logoutBtn">Log out</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <p id="welcome"></p>
+
+    <!-- ===== Student CRUD ===== -->
+    <section id="students">
+      <h2>Students</h2>
+      <form id="studentForm">
+        <input type="hidden" id="studentId"> <!-- empty = adding, filled = editing -->
+        <label for="sName">Student name</label>
+        <input type="text" id="sName" required minlength="2">
+        <label for="sForm">Form / Class (e.g. 4A)</label>
+        <input type="text" id="sForm" required>
+        <label for="sGuardian">Parent / Guardian</label>
+        <input type="text" id="sGuardian" required>
+        <label for="sOwed">Tuition owed (JMD)</label>
+        <input type="number" id="sOwed" min="0" value="50000" required>
+        <button type="submit" id="saveBtn">Add student</button>
+        <button type="button" id="cancelBtn" hidden>Cancel edit</button>
+        <p id="studentMsg" class="error" role="status"></p>
+      </form>
+
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Form</th><th>Guardian</th><th>Actions</th></tr></thead>
+        <tbody id="studentRows"></tbody>
+      </table>
+    </section>
+
+    <!-- ===== Grades overview ===== -->
+    <section id="grades">
+      <h2>Grades Overview</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead id="gradeHead"></thead>
+          <tbody id="gradeRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Tuition ledger ===== -->
+    <section id="tuition">
+      <h2>Tuition Ledger</h2>
+      <table>
+        <thead><tr><th>Student</th><th>Owed (JMD)</th><th>Paid (JMD)</th><th>Balance</th><th>Status</th><th>Update payment</th></tr></thead>
+        <tbody id="tuitionRows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer><p>&copy; 2026 Portmore Preparatory School, 23 Education Drive, Portmore, St. Catherine, Jamaica</p></footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
